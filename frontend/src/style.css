@@ -1,0 +1,71 @@
+:root { --ink:#16130f; --panel:#201b15; --bone:#e9dfc8; --muted:#9a8f7a; --brass:#c09a45; --verdigris:#4a9a8c; --line:#3a3228; --danger:#d9644a; }
+@media (prefers-color-scheme: light) { :root { --ink:#f1ead9; --panel:#e6dcc4; --bone:#231d15; --muted:#6b604d; --line:#c9bc9d; --danger:#b4432b; } }
+* { box-sizing: border-box; }
+html, body, #root { height: 100%; }
+body { margin:0; background:var(--ink); color:var(--bone); font:15px/1.5 system-ui, sans-serif; }
+.app { display:grid; grid-template-columns: 330px 1fr; height:100vh; }
+aside { background:var(--panel); border-right:1px solid var(--line); padding:20px; display:flex; flex-direction:column; gap:12px; overflow-y:auto; }
+aside > * { flex-shrink:0; }
+h1 { font:600 26px/1.15 "Iowan Old Style", Palatino, Georgia, serif; margin:0; }
+h2 { font:600 13px/1 system-ui; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); margin:8px 0 0; }
+textarea, input, select { width:100%; background:var(--ink); color:var(--bone); border:1px solid var(--line); border-radius:6px; padding:9px 10px; font:inherit; }
+textarea { min-height:100px; resize:vertical; }
+button, .btn { background:var(--brass); color:#1a140a; border:0; border-radius:6px; padding:9px 12px; font:600 14px system-ui; cursor:pointer; text-align:center; text-decoration:none; display:block; }
+button:disabled { opacity:.45; cursor:not-allowed; }
+button.ghost, .btn.ghost { background:transparent; color:var(--bone); border:1px solid var(--line); }
+button.danger { color:var(--danger); }
+.row { display:flex; gap:8px; } .row > * { flex:1; }
+:focus-visible { outline:2px solid var(--verdigris); outline-offset:2px; }
+.hint { color:var(--muted); font-size:13px; margin:0; }
+.err { color:var(--danger); font-size:13px; margin:0; }
+
+.worker { border:1px solid var(--line); border-radius:6px; padding:8px 10px; display:flex; flex-direction:column; gap:8px; }
+.worker summary { cursor:pointer; font-size:13px; list-style:none; display:flex; align-items:center; gap:8px; }
+.worker[open] summary { margin-bottom:8px; }
+.dot { width:9px; height:9px; border-radius:50%; background:var(--muted); display:inline-block; }
+.dot.ok { background:#5cb85c; } .dot.bad { background:var(--danger); } .dot.wait { background:var(--brass); } .dot.mock { background:var(--verdigris); }
+
+.layers { list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:4px; max-height:220px; overflow-y:auto; }
+.layers li { display:flex; border:1px solid var(--line); border-radius:6px; overflow:hidden; }
+.layers li.on { border-color:var(--verdigris); box-shadow:inset 0 0 0 1px var(--verdigris); }
+.layers button { background:transparent; color:var(--bone); border-radius:0; padding:6px 8px; font-weight:500; }
+.layers .eye { width:36px; flex:none; } .layers .name { flex:1; text-align:left; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.tools { display:grid; grid-template-columns: 1fr 1fr; gap:6px; }
+.tools button { padding:7px 8px; font-size:13px; }
+
+main { display:flex; align-items:center; justify-content:center; padding:20px; overflow:hidden; min-width:0; }
+.empty { max-width:380px; color:var(--muted); font:italic 20px/1.4 "Iowan Old Style", Palatino, Georgia, serif; }
+.stagewrap { position:relative; box-shadow:0 12px 40px #0006; }
+.pickbar { position:absolute; left:50%; bottom:14px; transform:translateX(-50%); display:flex; gap:8px; align-items:center; background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:8px 10px; box-shadow:0 6px 20px #0008; }
+.pickbar span { font-size:13px; color:var(--muted); white-space:nowrap; }
+.busy { position:absolute; inset:0; background:#0007; color:#fff; display:flex; align-items:center; justify-content:center; gap:12px; font-size:17px; backdrop-filter:blur(1px); }
+.spin { width:20px; height:20px; border:3px solid #fff5; border-top-color:#fff; border-radius:50%; animation:sp 0.8s linear infinite; }
+@keyframes sp { to { transform:rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .spin { animation:none; } }
+@media (max-width: 800px) { .app { grid-template-columns: 1fr; height:auto; } aside { max-height:none; } main { min-height:70vh; } }
+
+.final { position:fixed; inset:0; background:rgba(10,8,6,.92); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:12px; z-index:50; }
+.final img { max-width:92vw; max-height:80vh; border-radius:6px; }
+.final div { display:flex; gap:10px; }
+.final a { background:var(--brass); color:#1a140a; padding:10px 14px; border-radius:6px; text-decoration:none; font:600 14px system-ui; }
+
+.modal { position:fixed; inset:0; background:rgba(10,8,6,.88); display:flex; align-items:center; justify-content:center; z-index:60; padding:16px; }
+.modal .box { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:18px; display:flex; flex-wrap:wrap; gap:18px; max-width:900px; max-height:94vh; overflow:auto; }
+.modal .side { display:flex; flex-direction:column; gap:10px; width:270px; }
+.modal .grid { display:grid; grid-template-columns:1fr 1fr; gap:6px; }
+
+.modal .tabs { display:flex; gap:6px; margin-bottom:8px; }
+.modal .tabs button { flex:1; }
+.modal .row { display:flex; align-items:center; gap:8px; font-size:13px; color:var(--muted); }
+.modal .row input[type=range] { flex:1; }
+.modal .gpu { border:1px solid var(--line); border-radius:8px; padding:8px 10px; display:flex; flex-direction:column; gap:8px; }
+.modal .gpu summary { cursor:pointer; font-weight:600; }
+.modal .vars { display:grid; grid-template-columns:1fr 1fr; gap:6px; }
+.modal .var { display:flex; flex-direction:column; align-items:center; gap:4px; padding:4px; background:#14110d; color:#e8dcc4; border:2px solid transparent; border-radius:6px; font-size:12px; }
+.modal .var.on { border-color:#c49a3c; }
+.modal .var img { width:100%; height:130px; object-fit:contain; }
+.modal .box { max-width:980px; }
+.modal .row input[type=checkbox] { flex:0 0 16px; width:16px; height:16px; margin:0; padding:0; }
+.modal .row input[type=range] { width:0; min-width:50px; }
+.modal .row select { width:auto; flex:1; min-width:0; }
+.modal .side { width:300px; }

@@ -1,0 +1,21 @@
+$ErrorActionPreference = 'Stop'
+$Repo = Split-Path $PSScriptRoot -Parent
+$Store = if ($env:DND_MODEL_ROOT) { $env:DND_MODEL_ROOT } else { Join-Path $Repo '.local' }
+$env:DND_MODEL_ROOT = $Store
+$env:HF_HOME = Join-Path $Store 'huggingface'
+$env:TORCH_HOME = Join-Path $Store 'torch-cache'
+$env:U2NET_HOME = Join-Path $Store 'rembg'
+$env:YOLO_CONFIG_DIR = Join-Path $Store 'ultralytics'
+$env:LAMA_PATH = Join-Path $Store 'models/big-lama.pt'
+$env:SAM_WEIGHTS = Join-Path $Store 'models/sam2.1_b.pt'
+$env:T2I_MODEL = Join-Path $Store 'models/dreamshaper-xl'
+$env:POSE_EDIT_MODEL = Join-Path $Store 'models/flux2-klein-4b'
+$env:POSE_EDIT_PACKAGES = Join-Path $Repo 'pose-edit-packages'
+$env:T2I_OFFLOAD = '1'
+$env:T2I_SEQUENTIAL_OFFLOAD = '1'
+$env:WORKER_PRELOAD = '0'
+$env:NO_PROXY = '127.0.0.1,localhost'
+$env:HF_HUB_DISABLE_SYMLINKS_WARNING = '1'
+$env:TEMP = Join-Path $Store 'temp'
+$env:TMP = $env:TEMP
+New-Item -ItemType Directory -Force -Path $env:TEMP | Out-Null

@@ -1,0 +1,23 @@
+# Install CUDA wheels first, see README. Base worker only.
+torch==2.9.0
+torchvision==0.24.0
+numpy==2.5.4
+diffusers==0.35.2
+transformers==4.57.6
+accelerate==1.15.0
+huggingface-hub==0.36.2
+safetensors==0.8.0
+sentencepiece==0.2.2
+rembg==2.0.86
+onnxruntime==1.31.0
+ultralytics==8.4.187
+opencv-python==5.0.0.93
+scipy==1.18.1
+fastapi==0.162.0
+uvicorn==0.54.0
+python-multipart==0.0.32
+pillow==13.0.0
+httpx==0.28.1
+matplotlib==3.11.2
+requests>=2.32,<3
+cffi>=1.16
